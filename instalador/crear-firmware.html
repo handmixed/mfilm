@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-Film para la Nikon D610: crear el firmware</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;background:#1c1916;color:#f0e9dd}
+a{color:#f2a03d}.aviso{border:1px solid #f2a03d;border-radius:8px;padding:.2rem 1rem}
+input,button{font:inherit}button{background:#f2a03d;color:#1c1916;border:0;border-radius:8px;padding:.6rem 1rem;font-weight:600}
+#r{margin:1rem 0;white-space:pre-line;font-weight:600}
+</style></head><body>
+<h1>Crear el firmware para M-Film</h1>
+<p>Solo para la <b>Nikon D610</b> con el firmware <b>C 1.04</b>. Todo ocurre en tu ordenador: el archivo no se envía a ningún sitio.</p>
+<p class="aviso">Instalar un firmware modificado puede dejar la cámara inservible, y no se conoce una forma segura de recuperarla. Lee antes <a href="https://github.com/handmixed/mfilm/blob/main/docs/riesgos-y-estado.md">los riesgos</a> y <a href="https://github.com/handmixed/mfilm/blob/main/docs/instalacion.md">los pasos</a>.</p>
+<p>Elige el <b>D610_0104.bin</b> que viene dentro de la <a href="https://downloadcenter.nikonimglib.com/en/download/fw/317.html">descarga oficial de Nikon</a>:</p>
+<p><label>D610_0104.bin <input type="file" id="f" accept=".bin"></label></p>
+<div id="r" role="status"></div>
+<p><i>English: choose the official D610_0104.bin. If it matches Nikon's file exactly, you get D610_MF1.bin. Nothing is uploaded. Read the <a href="https://github.com/handmixed/mfilm/blob/main/docs/installation-in-english.md">steps and risks</a> first.</i></p>
+<script>
+const OFICIAL="1154901d764d45e6f4a8037c84c4dde8fc999a9e02281b7661ef6b30c57bbbef", MODIFICADO="d178526c06d4693912630249de1a3a54feb2cffd5a61d63c4ac0daa45e78979c";
+const CAMBIOS=[
+ [0x48c8dd,
+  "b0e3ea"],
+ [0xb20072,
+  "700fe87e607effe91c1560ee5c0474b73ffeeb0e740b5fbb74bc5dec607dff59ff175dedf9dd5fee572e0c0be9cd607e" +
+  "61c354e5f9eee9be3ff9607effe91c4d60ee749a57fb05b674b5740664699fff607a207e5a7f607effe91bb160ee7408" +
+  "74b4607effe91c1560ee745b57f40cca3ecdfb6e55de13ce607d207e5a7ffbdd607cb2b9bbce55cd1cd7607d207e5a7b" +
+  "fbdc55ec0cdd3fcd74de7dce57fe0ce24fdc607b207e5a7374ea5dea4e0e6daefbba5dae5fed55dc0c085fbb607d207e" +
+  "5a77fbdd55ed0cf5747b740e5fbef9eb607e207e5a7360ee687b747b5cfaf87e72f860dff8f4ffffc0c5a3b2b9b6b3b2" +
+  "d1bdb6b1ffffffff"],
+ [0xc00070,
+  "fa59"]
+];
+function sha256(d){
+  const K=[],H=[];let p=2;const fr=x=>((x-Math.floor(x))*4294967296)|0;
+  while(K.length<64){let y=true;for(let q=2;q*q<=p;q++)if(p%q===0){y=false;break}if(y){if(H.length<8)H.push(fr(Math.sqrt(p)));K.push(fr(Math.cbrt(p)))}p++}
+  const n=d.length,m=new Uint8Array(((n+72)>>6)<<6);m.set(d);m[n]=128;const v=new DataView(m.buffer);
+  v.setUint32(m.length-8,Math.floor(n/536870912));v.setUint32(m.length-4,(n*8)>>>0);
+  const w=new Int32Array(64),R=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<m.length;o+=64){
+    for(let i=0;i<16;i++)w[i]=v.getInt32(o+4*i);
+    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=w[i-16]+(R(a,7)^R(a,18)^(a>>>3))+w[i-7]+(R(b,17)^R(b,19)^(b>>>10))}
+    let [a,b,c,e,f,g,h,j]=H;
+    for(let i=0;i<64;i++){const t=(j+(R(f,6)^R(f,11)^R(f,25))+((f&g)^(~f&h))+K[i]+w[i])|0,u=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;j=h;h=g;g=f;f=(e+t)|0;e=c;c=b;b=a;a=(t+u)|0}
+    [a,b,c,e,f,g,h,j].forEach((x,i)=>H[i]=(H[i]+x)|0);
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+function crear(d){
+  if(sha256(d)!==OFICIAL)throw new Error("No es el D610_0104.bin oficial de Nikon (C 1.04), o está incompleto. No se ha creado nada.");
+  const r=d.slice();
+  for(const [en,x] of CAMBIOS)for(let i=0;i<x.length/2;i++)r[en+i]^=parseInt(x.substr(2*i,2),16);
+  if(sha256(r)!==MODIFICADO)throw new Error("El resultado no es el esperado. No se ha creado nada.");
+  return r;
+}
+if(typeof document!=="undefined")document.getElementById("f").onchange=async e=>{
+  const f=e.target.files[0],s=document.getElementById("r");if(!f)return;
+  s.textContent="Comprobando…";await new Promise(k=>setTimeout(k,30));
+  try{
+    const r=crear(new Uint8Array(await f.arrayBuffer()));
+    const b=document.createElement("button");b.textContent="Guardar D610_MF1.bin";
+    b.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r],{type:"application/octet-stream"}));a.download="D610_MF1.bin";a.click()};
+    s.textContent="Archivo oficial correcto. El modificado está comprobado.\n";s.append(b);
+  }catch(x){s.textContent=x.message}
+};
+</script></body></html>

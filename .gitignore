@@ -1,0 +1,10 @@
+out/
+__pycache__/
+acr3.txt
+*.whl
+.DS_Store
+# firmware de Nikon: nunca aqui
+D610_*.bin
+*.dmg
+*.exe
+codigo/ml-dev/films/luts/filmluts/
