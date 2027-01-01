@@ -13,7 +13,7 @@ M-Film está probado y funciona en una Nikon D610 real con firmware C 1.04, la c
 - Con el firmware modificado, la cámara ejecuta el `MFILM.BIN` que haya en la tarjeta cada vez que pulsas *Guardar ajustes*. Usa solo archivos de los que te fíes.
 - Copia antes todas las fotos de la tarjeta.
 
-Todo se ofrece sin ninguna garantía, como dice la [licencia](../LICENSE). La decisión y el riesgo son de quien lo instala.
+Todo se ofrece sin ninguna garantía, como dice la [licencia](../../LICENSE). La decisión y el riesgo son de quien lo instala.
 
 ## Qué cambia en el firmware
 
@@ -24,6 +24,7 @@ Todo se ofrece sin ninguna garantía, como dice la [licencia](../LICENSE). La de
 Probado y funcionando en la cámara, una D610 con firmware C 1.04:
 
 - Instalar el firmware modificado.
+- Reinstalar desde la tarjeta el firmware oficial 1.04 de Nikon, el mismo archivo que se usa para volver atrás. Se hizo antes de instalar el modificado.
 - La estantería, los botones y el menú de arriba.
 - Cargar carretes de 36 fotos, con sus XMP preparados antes de disparar.
 - Crear los XMP de las fotos ya hechas.
@@ -40,4 +41,4 @@ Sin probar todavía:
 
 - **La cámara se bloquea usando M-Film:** apágala. Si no responde, saca la batería. Borra `MFILM.BIN` de la tarjeta desde el ordenador: sin ese archivo, M-Film no arranca.
 - **Una versión de pruebas anterior congeló la cámara al hacer una foto, y esa foto se perdió.** Aquella versión se quedaba funcionando mientras disparabas. Esta no: por eso hay que apagar y encender antes de hacer fotos.
-- **Quieres volver al firmware de Nikon:** según lo leído en el firmware, el instalador debería aceptar el 1.04 oficial encima del modificado, pero nadie lo ha probado todavía.
+- **Quieres volver al firmware de Nikon:** instala el 1.04 oficial desde la tarjeta. La cámara acepta reinstalarlo aunque ya tenga la 1.04, y el firmware modificado no cambia el instalador. Falta confirmarlo partiendo del modificado.

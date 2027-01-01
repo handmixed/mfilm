@@ -1,34 +1,34 @@
-# M-Film para la Nikon D610
+# M-Film for the Nikon D610
 
-**[Read this in English](README.en.md)**: installation guide and camera screens in English.
+**English** · [Español](docs/spanish/README.md)
 
-**Probado y funcionando en una Nikon D610 real con firmware C 1.04, en español y en inglés.**
+**Tested and working on a real Nikon D610 with firmware C 1.04, in English and in Spanish.**
 
-Adaptación de [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulation), de HNGSeries, a la Nikon D610. Eliges un carrete en la pantalla de la cámara, haces tus fotos en NEF y cada una queda con un archivo XMP al lado que Camera Raw abre ya con el color de esa película. El NEF no se modifica.
+An adaptation of [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulation), by HNGSeries, to the Nikon D610. Choose a film on the camera's screen, shoot in NEF, and every photo gets an XMP file beside it that Camera Raw opens with that film's colour already applied. The NEF is never modified.
 
-![La estantería de carretes en la pantalla de la D610](docs/imagenes/estanteria.png)
+![The film shelf on the D610's screen](docs/images/shelf-english.png)
 
-> **Riesgo:** hay que instalar un firmware modificado. Puede dejar la cámara inservible, y no se conoce una forma segura de recuperarla. Funciona en la D610 en la que se ha desarrollado, y todavía no se ha probado en otras. Lee [Riesgos y estado](docs/riesgos-y-estado.md) antes de empezar.
+> **Risk:** you have to install a modified firmware. It can leave the camera unusable, and there is no known safe way to recover it. It works on the D610 it was developed on, and has not been tried on others yet. Read [Risks and status](docs/english/risks-and-status.md) before you start.
 
-## Documentación
+## Documentation
 
-- [Riesgos y estado](docs/riesgos-y-estado.md): qué puede salir mal, qué se ha probado en una cámara y qué no.
-- [Instalación](docs/instalacion.md): crear el firmware a partir del oficial de Nikon, instalarlo y preparar la tarjeta.
-- [Uso](docs/uso.md): elegir carretes, disparar y abrir las fotos en Camera Raw.
-- [Desarrollo](docs/desarrollo.md): cómo funciona por dentro y cómo compilarlo.
-- [Licencias y créditos](docs/licencias.md): de quién es cada parte y en qué condiciones se puede usar.
+- [Risks and status](docs/english/risks-and-status.md): what can go wrong, what has been tested on a camera and what has not.
+- [Installation](docs/english/installation.md): create the firmware from Nikon's official one, install it and prepare the card.
+- [Use](docs/english/use.md): choose films, shoot, and open the photos in Camera Raw.
+- [Development](docs/english/development.md): how it works inside and how to build it.
+- [Licences and credits](docs/english/licences.md): who made each part and how it may be used.
 
-## Carpetas
+## Folders
 
-- [`instalador/`](instalador): crea el firmware modificado en tu ordenador. No contiene firmware de Nikon.
-- [`card-spanish/`](card-spanish): los ocho archivos que van en la tarjeta de memoria, con la pantalla de la cámara en español.
-- [`card-english/`](card-english): los siete archivos para tener la pantalla en inglés.
-- [`codigo/`](codigo): el código fuente.
+- [`installer/`](installer): creates the modified firmware on your computer. It contains no Nikon firmware.
+- [`card-english/`](card-english): the seven files that go on the memory card, with the camera screens in English.
+- [`card-spanish/`](card-spanish): the eight files for the screens in Spanish.
+- [`code/`](code): the source code.
 
-## Documento oficial
+## Status
 
-Este repositorio es la versión oficial del proyecto: cualquier cambio en el código, los archivos de la tarjeta o los documentos se hace aquí.
+Tested and working on one Nikon D610 with firmware C 1.04: installation, the shelf, the top menu, 36-photo rolls and automatic XMP files. All of it on the camera itself, with the screens in English and in Spanish. Still to do: try it on more cameras, and go back to Nikon's firmware from the modified one.
 
-## Estado
+## Official version
 
-Probado y funcionando en una Nikon D610 con firmware C 1.04: la instalación, la estantería, el menú de arriba, los carretes de 36 fotos y los XMP automáticos. Todo ello en la propia cámara, con la pantalla en español y en inglés. Falta probarlo en más cámaras y comprobar la vuelta al firmware de Nikon.
+This repository is the official version of the project: every change to the code, the card files or the documents is made here.

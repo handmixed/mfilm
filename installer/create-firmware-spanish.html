@@ -3,20 +3,20 @@
 <title>M-Film para la Nikon D610: crear el firmware</title>
 <style>
 body{font:17px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;background:#1c1916;color:#f0e9dd}
-a{color:#f2a03d}.aviso{border:1px solid #f2a03d;border-radius:8px;padding:.2rem 1rem}
+a{color:#f2a03d}.warning{border:1px solid #f2a03d;border-radius:8px;padding:.2rem 1rem}
 input,button{font:inherit}button{background:#f2a03d;color:#1c1916;border:0;border-radius:8px;padding:.6rem 1rem;font-weight:600}
 #r{margin:1rem 0;white-space:pre-line;font-weight:600}
 </style></head><body>
 <h1>Crear el firmware para M-Film</h1>
 <p>Solo para la <b>Nikon D610</b> con el firmware <b>C 1.04</b>. Probado y funcionando en una cámara real. Todo ocurre en tu ordenador: el archivo no se envía a ningún sitio.</p>
-<p class="aviso">Instalar un firmware modificado puede dejar la cámara inservible, y no se conoce una forma segura de recuperarla. Lee antes <a href="https://github.com/handmixed/mfilm/blob/main/docs/riesgos-y-estado.md">los riesgos</a> y <a href="https://github.com/handmixed/mfilm/blob/main/docs/instalacion.md">los pasos</a>.</p>
+<p class="warning">Instalar un firmware modificado puede dejar la cámara inservible, y no se conoce una forma segura de recuperarla. Lee antes <a href="https://github.com/handmixed/mfilm/blob/main/docs/spanish/risks-and-status.md">los riesgos</a> y <a href="https://github.com/handmixed/mfilm/blob/main/docs/spanish/installation.md">los pasos</a>.</p>
 <p>Elige el <b>D610_0104.bin</b> que viene dentro de la <a href="https://downloadcenter.nikonimglib.com/en/download/fw/317.html">descarga oficial de Nikon</a>:</p>
 <p><label>D610_0104.bin <input type="file" id="f" accept=".bin"></label></p>
 <div id="r" role="status"></div>
 <p><a href="create-firmware.html">English</a></p>
 <script>
-const OFICIAL="1154901d764d45e6f4a8037c84c4dde8fc999a9e02281b7661ef6b30c57bbbef", MODIFICADO="d178526c06d4693912630249de1a3a54feb2cffd5a61d63c4ac0daa45e78979c";
-const CAMBIOS=[
+const OFFICIAL="1154901d764d45e6f4a8037c84c4dde8fc999a9e02281b7661ef6b30c57bbbef", MODIFIED="d178526c06d4693912630249de1a3a54feb2cffd5a61d63c4ac0daa45e78979c";
+const CHANGES=[
  [0x48c8dd,
   "b0e3ea"],
  [0xb20072,
@@ -44,18 +44,18 @@ function sha256(d){
   }
   return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
 }
-function crear(d){
-  if(sha256(d)!==OFICIAL)throw new Error("No es el D610_0104.bin oficial de Nikon (C 1.04), o está incompleto. No se ha creado nada.");
+function create(d){
+  if(sha256(d)!==OFFICIAL)throw new Error("No es el D610_0104.bin oficial de Nikon (C 1.04), o está incompleto. No se ha creado nada.");
   const r=d.slice();
-  for(const [en,x] of CAMBIOS)for(let i=0;i<x.length/2;i++)r[en+i]^=parseInt(x.substr(2*i,2),16);
-  if(sha256(r)!==MODIFICADO)throw new Error("El resultado no es el esperado. No se ha creado nada.");
+  for(const [en,x] of CHANGES)for(let i=0;i<x.length/2;i++)r[en+i]^=parseInt(x.substr(2*i,2),16);
+  if(sha256(r)!==MODIFIED)throw new Error("El resultado no es el esperado. No se ha creado nada.");
   return r;
 }
 if(typeof document!=="undefined")document.getElementById("f").onchange=async e=>{
   const f=e.target.files[0],s=document.getElementById("r");if(!f)return;
   s.textContent="Comprobando…";await new Promise(k=>setTimeout(k,30));
   try{
-    const r=crear(new Uint8Array(await f.arrayBuffer()));
+    const r=create(new Uint8Array(await f.arrayBuffer()));
     const b=document.createElement("button");b.textContent="Guardar D610_MF1.bin";
     b.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r],{type:"application/octet-stream"}));a.download="D610_MF1.bin";a.click()};
     s.textContent="Archivo oficial correcto. El modificado está comprobado.\n";s.append(b);

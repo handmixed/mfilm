@@ -6,14 +6,14 @@ Este proyecto existe gracias a **[M-Film](https://github.com/HNGSeries/mfilm-can
 
 | Parte | Autor | Licencia |
 | --- | --- | --- |
-| M-Film (`codigo/ml-dev`) y esta adaptación (`codigo/d610`, `instalador`) | HNGSeries; cambios para Nikon: handmixed | [GPL-2.0](../LICENSE) |
+| M-Film (`code/ml-dev`) y esta adaptación (`code/d610`, `installer`) | HNGSeries; cambios para Nikon: handmixed | [GPL-2.0](../../LICENSE) |
 | Tablas de color de 53 películas, dentro de `MFXMP.BIN` | [Pat David](https://patdavid.net) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Tablas de color de 20 películas, dentro de `MFXMP.BIN` y en `codigo/ml-dev/films/spektra` | Derivadas de [spektrafilm](https://github.com/andreavolpato/spektrafilm), de Andrea Volpato | [CC BY-SA 4.0](../codigo/ml-dev/films/spektra/SPEKTRAFILM_LICENSE.txt) |
+| Tablas de color de 20 películas, dentro de `MFXMP.BIN` y en `code/ml-dev/films/spektra` | Derivadas de [spektrafilm](https://github.com/andreavolpato/spektrafilm), de Andrea Volpato | [CC BY-SA 4.0](../../code/ml-dev/films/spektra/SPEKTRAFILM_LICENSE.txt) |
 | Etiquetas de los carretes (`FOSCANS.BIN`) | HNGSeries | GPL-2.0 |
-| Letra Barlow (`FOSFONT.BIN`, `ES.BIN`) | The Barlow Project Authors | [SIL OFL 1.1](../codigo/ml-dev/filmos/fonts/OFL.txt) |
+| Letra Barlow (`FOSFONT.BIN`, `ES.BIN`) | The Barlow Project Authors | [SIL OFL 1.1](../../code/ml-dev/filmos/fonts/OFL.txt) |
 | Bibliotecas del compilador incluidas en los programas (newlib, libgcc) | Sus autores | Licencias libres de tipo BSD, y GPL con excepción de biblioteca |
 
-Los detalles de las partes de M-Film están en su [THIRD_PARTY.md](../codigo/THIRD_PARTY.md).
+Los detalles de las partes de M-Film están en su [THIRD_PARTY.md](../../code/THIRD_PARTY.md).
 
 ## Qué se ha cambiado
 

@@ -23,9 +23,9 @@ If the update option does not appear, or anything fails, **stop here**.
 
 ## 3. Create the modified firmware
 
-Open `instalador/create-firmware.html` in your browser and choose `D610_0104.bin`. If it is exactly the official file, you can save `D610_MF1.bin`. The file never leaves your computer.
+Open `installer/create-firmware.html` in your browser and choose `D610_0104.bin`. If it is exactly the official file, you can save `D610_MF1.bin`. The file never leaves your computer.
 
-If you prefer the terminal: `python3 instalador/crear_firmware.py D610_0104.bin`
+If you prefer the terminal: `python3 installer/create_firmware.py D610_0104.bin`
 
 The result always has this SHA-256: `d178526c06d4693912630249de1a3a54feb2cffd5a61d63c4ac0daa45e78979c`
 
@@ -46,7 +46,7 @@ Continue with [Use](use.md).
 
 ## Going back to the official firmware
 
-Format the card, copy only `D610_0104.bin` and repeat step 2. It should work, but it **has not been tried yet** on a camera with the modified firmware.
+Format the card, copy only `D610_0104.bin` and repeat step 2. Reinstalling the official 1.04 has been tested on the camera. It has yet to be confirmed starting from the modified firmware, which does not change the installer.
 
 ## Updating M-Film or changing the language
 

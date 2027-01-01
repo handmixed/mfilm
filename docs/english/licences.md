@@ -6,14 +6,14 @@ This project exists thanks to **[M-Film](https://github.com/HNGSeries/mfilm-cano
 
 | Part | Author | Licence |
 | --- | --- | --- |
-| M-Film (`codigo/ml-dev`) and this adaptation (`codigo/d610`, `instalador`) | HNGSeries; changes for Nikon: handmixed | [GPL-2.0](../../LICENSE) |
+| M-Film (`code/ml-dev`) and this adaptation (`code/d610`, `installer`) | HNGSeries; changes for Nikon: handmixed | [GPL-2.0](../../LICENSE) |
 | Colour tables of 53 films, inside `MFXMP.BIN` | [Pat David](https://patdavid.net) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Colour tables of 20 films, inside `MFXMP.BIN` and in `codigo/ml-dev/films/spektra` | Derived from [spektrafilm](https://github.com/andreavolpato/spektrafilm), by Andrea Volpato | [CC BY-SA 4.0](../../codigo/ml-dev/films/spektra/SPEKTRAFILM_LICENSE.txt) |
+| Colour tables of 20 films, inside `MFXMP.BIN` and in `code/ml-dev/films/spektra` | Derived from [spektrafilm](https://github.com/andreavolpato/spektrafilm), by Andrea Volpato | [CC BY-SA 4.0](../../code/ml-dev/films/spektra/SPEKTRAFILM_LICENSE.txt) |
 | Canister labels (`FOSCANS.BIN`) | HNGSeries | GPL-2.0 |
-| Barlow typeface (`FOSFONT.BIN`, `ES.BIN`) | The Barlow Project Authors | [SIL OFL 1.1](../../codigo/ml-dev/filmos/fonts/OFL.txt) |
+| Barlow typeface (`FOSFONT.BIN`, `ES.BIN`) | The Barlow Project Authors | [SIL OFL 1.1](../../code/ml-dev/filmos/fonts/OFL.txt) |
 | Compiler libraries inside the programs (newlib, libgcc) | Their authors | BSD-style free licences, and GPL with the runtime library exception |
 
-The details of M-Film's own parts are in its [THIRD_PARTY.md](../../codigo/THIRD_PARTY.md).
+The details of M-Film's own parts are in its [THIRD_PARTY.md](../../code/THIRD_PARTY.md).
 
 ## What was changed
 

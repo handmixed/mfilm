@@ -3,9 +3,9 @@ __pycache__/
 acr3.txt
 *.whl
 .DS_Store
-# firmware de Nikon: nunca aqui
+# Nikon firmware: never here
 D610_*.bin
 *.dmg
 *.exe
-codigo/ml-dev/films/luts/filmluts/
+code/ml-dev/films/luts/filmluts/
 out-en/

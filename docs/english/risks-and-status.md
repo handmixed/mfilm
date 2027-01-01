@@ -24,6 +24,7 @@ Everything is offered without any warranty, as the [licence](../../LICENSE) says
 Tested and working on the camera, a D610 with firmware C 1.04:
 
 - Installing the modified firmware.
+- Reinstalling Nikon's official 1.04 firmware from the card, the same file used to go back. This was done before installing the modified one.
 - The shelf, the buttons and the top menu.
 - Loading 36-photo rolls, with their XMP files prepared before shooting.
 - Creating the XMP files for photos already taken.
@@ -40,4 +41,4 @@ Not tested yet:
 
 - **The camera freezes while using M-Film:** turn it off. If it does not respond, take the battery out. Delete `MFILM.BIN` from the card on a computer: without that file, M-Film does not start.
 - **An earlier test version froze the camera while taking a photo, and that photo was lost.** That version kept running while you were shooting. This one does not, which is why you have to turn the camera off and on before taking photos.
-- **You want Nikon's firmware back:** from reading the firmware, the installer should accept the official 1.04 over the modified one, but nobody has tried it yet.
+- **You want Nikon's firmware back:** install the official 1.04 from the card. The camera accepts reinstalling it even when it already has 1.04, and the modified firmware does not change the installer. It has yet to be confirmed starting from the modified one.

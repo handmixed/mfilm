@@ -2,7 +2,7 @@
 
 *Fecha: 1 de enero de 2027 · Autor: handmixed*
 
-Estos pasos están probados en una Nikon D610 real. Lee primero [Riesgos y estado](riesgos-y-estado.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
+Estos pasos están probados en una Nikon D610 real. Lee primero [Riesgos y estado](risks-and-status.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
 
 Descarga este proyecto con el botón **Code > Download ZIP** y descomprímelo.
 
@@ -23,9 +23,9 @@ Si no aparece la opción de actualizar, o algo falla, **no sigas**.
 
 ## 3. Crear el firmware modificado
 
-Abre `instalador/crear-firmware.html` en el navegador y elige `D610_0104.bin`. Si es exactamente el oficial, podrás guardar `D610_MF1.bin`. El archivo no sale de tu ordenador.
+Abre `installer/create-firmware-spanish.html` en el navegador y elige `D610_0104.bin`. Si es exactamente el oficial, podrás guardar `D610_MF1.bin`. El archivo no sale de tu ordenador.
 
-Si prefieres la terminal: `python3 instalador/crear_firmware.py D610_0104.bin`
+Si prefieres la terminal: `python3 installer/create_firmware.py D610_0104.bin`
 
 El resultado siempre tiene esta suma SHA-256: `d178526c06d4693912630249de1a3a54feb2cffd5a61d63c4ac0daa45e78979c`
 
@@ -42,11 +42,11 @@ El resultado siempre tiene esta suma SHA-256: `d178526c06d4693912630249de1a3a54f
 
 Si formateas la tarjeta más adelante, repite este paso. El firmware no hay que volver a instalarlo.
 
-Sigue en [Uso](uso.md).
+Sigue en [Uso](use.md).
 
 ## Volver al firmware oficial
 
-Formatea la tarjeta, copia solo `D610_0104.bin` y repite el paso 2. Debería funcionar, pero **todavía no se ha probado** en una cámara con el firmware modificado.
+Formatea la tarjeta, copia solo `D610_0104.bin` y repite el paso 2. La reinstalación del 1.04 oficial está probada en la cámara. Falta confirmarla partiendo del firmware modificado, que no cambia el instalador.
 
 ## Actualizar M-Film o cambiar de idioma
 
