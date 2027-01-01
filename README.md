@@ -8,7 +8,7 @@ An adaptation of [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulati
 
 ![The film shelf on the D610's screen](docs/images/shelf-english.png)
 
-> **Risk:** you have to install a modified firmware. It can leave the camera unusable, and there is no known safe way to recover it. It works on the D610 it was developed on, and has not been tried on others yet. Read [Risks and status](docs/risks-and-status.md) before you start.
+> **Risk:** you have to install a modified firmware. It can leave the camera unusable, and there is no known safe way to recover one that no longer starts. It works on the D610 it was developed on, and has not been tried on others yet. Read [Risks and status](docs/risks-and-status.md) before you start.
 
 ## Documentation
 
@@ -29,7 +29,7 @@ In Spanish there is what you need to install and use it: [instalación](docs/spa
 
 ## Status
 
-Tested and working on one Nikon D610 with firmware C 1.04: installation, the shelf, the top menu, 36-photo rolls and automatic XMP files. All of it on the camera itself, with the screens in English and in Spanish. Still to do: try it on more cameras, and go back to Nikon's firmware from the modified one.
+Tested and working on one Nikon D610 with firmware C 1.04: installation, going back to Nikon's firmware, the shelf, the top menu, 36-photo rolls and automatic XMP files. All of it on the camera itself, with the screens in English and in Spanish. Still to do: try it on more cameras.
 
 ## Official version
 

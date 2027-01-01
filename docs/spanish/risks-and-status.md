@@ -6,7 +6,7 @@ M-Film está probado y funciona en una Nikon D610 real con firmware C 1.04, la c
 
 ## Antes de instalar nada
 
-- **Puedes perder la cámara.** Si la instalación se corta, o el archivo tiene un fallo que no hemos visto, puede no volver a encender. No se conoce una forma segura de recuperarla.
+- **Puedes perder la cámara.** Si la instalación se corta, o el archivo tiene un fallo que no hemos visto, puede no volver a encender. No se conoce una forma segura de recuperar una cámara que ya no enciende.
 - **Solo vale para la Nikon D610 con el firmware C 1.04.** No lo instales en ninguna otra, tampoco en la D600.
 - Es un firmware no oficial. Cuenta con perder la garantía, y no esperes ayuda de Nikon.
 - La descarga de Nikon tiene sus propias condiciones de uso. Léelas y decide si las aceptas.
@@ -24,7 +24,7 @@ Todo se ofrece sin ninguna garantía, como dice la [licencia](../../LICENSE). La
 Probado y funcionando en la cámara, una D610 con firmware C 1.04:
 
 - Instalar el firmware modificado.
-- Reinstalar desde la tarjeta el firmware oficial 1.04 de Nikon, el mismo archivo que se usa para volver atrás. Se hizo antes de instalar el modificado.
+- Volver al firmware oficial 1.04 de Nikon desde el modificado.
 - La estantería, los botones y el menú de arriba.
 - Cargar carretes de 36 fotos, con sus XMP preparados antes de disparar.
 - Crear los XMP de las fotos ya hechas.
@@ -33,7 +33,6 @@ Probado y funcionando en la cámara, una D610 con firmware C 1.04:
 
 Sin probar todavía:
 
-- Volver al firmware oficial de Nikon desde el modificado.
 - Otras cámaras D610.
 - Los demás carretes en Camera Raw. Sus archivos están hechos igual y se han comprobado uno a uno, pero no se han abierto todos en el programa.
 
@@ -41,4 +40,4 @@ Sin probar todavía:
 
 - **La cámara se bloquea usando M-Film:** apágala. Si no responde, saca la batería. Borra `MFILM.BIN` de la tarjeta desde el ordenador: sin ese archivo, M-Film no arranca.
 - **Una versión de pruebas anterior congeló la cámara al hacer una foto, y esa foto se perdió.** Aquella versión se quedaba funcionando mientras disparabas. Esta no: por eso hay que apagar y encender antes de hacer fotos.
-- **Quieres volver al firmware de Nikon:** instala el 1.04 oficial desde la tarjeta. La cámara acepta reinstalarlo aunque ya tenga la 1.04, y el firmware modificado no cambia el instalador. Falta confirmarlo partiendo del modificado.
+- **Quieres volver al firmware de Nikon:** instala el 1.04 oficial desde la tarjeta, como explica [Instalación](installation.md). Se ha hecho en la cámara, partiendo del firmware modificado. Solo sirve si la cámara todavía enciende.

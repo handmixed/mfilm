@@ -44,5 +44,4 @@ S=../ml-dev/filmos; python3 be.py $S/sim/out/FOSFONT.BIN $S/sim/out/FOSFILMS.BIN
 ## To do
 
 - Try M-Film on more cameras.
-- Go back to the official firmware from the modified one.
 - Calibrate the films' exposure for the D610.

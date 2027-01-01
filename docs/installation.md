@@ -8,7 +8,7 @@ Download this project with the **Code > Download ZIP** button and unzip it.
 
 ## 1. Get the official firmware
 
-Download it from [Nikon's D610 page](https://downloadcenter.nikonimglib.com/en/download/fw/317.html) and open it. Inside is `D610_0104.bin`. Keep it: it is also the file you would need to go back.
+Download it from [Nikon's D610 page](https://downloadcenter.nikonimglib.com/en/download/fw/317.html) and open it. Inside is `D610_0104.bin`. Keep it: it is also the file you need to go back.
 
 ## 2. Install the official one first
 
@@ -46,7 +46,7 @@ Continue with [Use](use.md).
 
 ## Going back to the official firmware
 
-Format the card, copy only `D610_0104.bin` and repeat step 2. Reinstalling the official 1.04 has been tested on the camera. It has yet to be confirmed starting from the modified firmware, which does not change the installer.
+Format the card, copy only `D610_0104.bin` and repeat step 2. This has been tested on the camera, starting from the modified firmware.
 
 ## Updating M-Film or changing the language
 
