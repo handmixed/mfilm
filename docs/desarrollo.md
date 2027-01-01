@@ -43,6 +43,6 @@ S=../ml-dev/filmos; python3 be.py $S/sim/out/FOSFONT.BIN $S/sim/out/FOSFILMS.BIN
 
 ## Pendiente
 
-- Probar M-Film en más cámaras, y la pantalla en inglés en una.
+- Probar M-Film en más cámaras.
 - Probar la vuelta al firmware oficial.
 - Calibrar la exposición de las películas para la D610.

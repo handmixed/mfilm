@@ -2,7 +2,7 @@
 
 *Fecha: 1 de enero de 2027 · Autor: handmixed*
 
-M-Film está probado y funciona en una Nikon D610 con firmware C 1.04, la cámara en la que se ha desarrollado. No se ha probado en ninguna otra.
+M-Film está probado y funciona en una Nikon D610 real con firmware C 1.04, la cámara en la que se ha desarrollado. No se ha probado en ninguna otra.
 
 ## Antes de instalar nada
 
@@ -21,18 +21,20 @@ Todo se ofrece sin ninguna garantía, como dice la [licencia](../LICENSE). La de
 
 ## Qué se ha probado
 
-| Qué | En una D610 | En el simulador |
-| --- | --- | --- |
-| Instalar el firmware modificado | Sí, en una cámara | Las comprobaciones del instalador, sí. El borrado y la escritura, no |
-| Volver al firmware oficial desde el modificado | **No** | Solo las comprobaciones del instalador |
-| Estantería y botones | Sí | Sí |
-| XMP para las fotos ya hechas | Sí | Sí |
-| XMP preparados antes de disparar | Sí | Sí |
-| Abrir el XMP en Camera Raw | Sí, con Portra 400 y Portra 800 | No aplica |
-| Menú de arriba hacia los lados | Sí | Sí |
-| Carretes de 36 fotos | Sí | Sí |
-| Pantalla en inglés | **No** | Sí |
-| Los demás carretes en Camera Raw | **No** | Comprobado el archivo, no el programa |
+Probado y funcionando en la cámara, una D610 con firmware C 1.04:
+
+- Instalar el firmware modificado.
+- La estantería, los botones y el menú de arriba.
+- Cargar carretes de 36 fotos, con sus XMP preparados antes de disparar.
+- Crear los XMP de las fotos ya hechas.
+- La pantalla en español y en inglés.
+- Abrir los XMP en Camera Raw, con Portra 400 y Portra 800.
+
+Sin probar todavía:
+
+- Volver al firmware oficial de Nikon desde el modificado.
+- Otras cámaras D610.
+- Los demás carretes en Camera Raw. Sus archivos están hechos igual y se han comprobado uno a uno, pero no se han abierto todos en el programa.
 
 ## Si algo falla
 

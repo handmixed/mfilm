@@ -2,7 +2,7 @@
 
 *Date: 1 January 2027 · Author: handmixed*
 
-M-Film is tested and works on one Nikon D610 with firmware C 1.04, the camera it was developed on. It has not been tried on any other.
+M-Film is tested and works on one real Nikon D610 with firmware C 1.04, the camera it was developed on. It has not been tried on any other.
 
 ## Before you install anything
 
@@ -21,18 +21,20 @@ Everything is offered without any warranty, as the [licence](../../LICENSE) says
 
 ## What has been tested
 
-| What | On a D610 | In the simulator |
-| --- | --- | --- |
-| Installing the modified firmware | Yes, on one camera | The installer's checks, yes. Erasing and writing, no |
-| Going back from it to the official firmware | **No** | Only the installer's checks |
-| Shelf and buttons | Yes | Yes |
-| Moving sideways along the top menu | Yes | Yes |
-| XMP files for photos already taken | Yes | Yes |
-| XMP files prepared before shooting | Yes | Yes |
-| 36-photo rolls | Yes | Yes |
-| Screens in English | **No** | Yes |
-| Opening the XMP in Camera Raw | Yes, with Portra 400 and Portra 800 | Not applicable |
-| The other films in Camera Raw | **No** | The file was checked, not the program |
+Tested and working on the camera, a D610 with firmware C 1.04:
+
+- Installing the modified firmware.
+- The shelf, the buttons and the top menu.
+- Loading 36-photo rolls, with their XMP files prepared before shooting.
+- Creating the XMP files for photos already taken.
+- The screens in English and in Spanish.
+- Opening the XMP files in Camera Raw, with Portra 400 and Portra 800.
+
+Not tested yet:
+
+- Going back to Nikon's official firmware from the modified one.
+- Other D610 cameras.
+- The other films in Camera Raw. Their files are made the same way and were checked one by one, but not all of them have been opened in the program.
 
 ## If something goes wrong
 

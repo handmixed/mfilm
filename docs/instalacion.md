@@ -2,7 +2,7 @@
 
 *Fecha: 1 de enero de 2027 · Autor: handmixed*
 
-Lee primero [Riesgos y estado](riesgos-y-estado.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
+Estos pasos están probados en una Nikon D610 real. Lee primero [Riesgos y estado](riesgos-y-estado.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
 
 Descarga este proyecto con el botón **Code > Download ZIP** y descomprímelo.
 
