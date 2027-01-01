@@ -21,8 +21,8 @@ Adaptación de [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulation
 ## Carpetas
 
 - [`instalador/`](instalador): crea el firmware modificado en tu ordenador. No contiene firmware de Nikon.
-- [`tarjeta/`](tarjeta): los ocho archivos que van en la tarjeta de memoria.
-- [`card-english/`](card-english): los mismos archivos, con la pantalla en inglés. Son siete.
+- [`card-spanish/`](card-spanish): los ocho archivos que van en la tarjeta de memoria, con la pantalla de la cámara en español.
+- [`card-english/`](card-english): los siete archivos para tener la pantalla en inglés.
 - [`codigo/`](codigo): el código fuente.
 
 ## Documento oficial

@@ -38,7 +38,7 @@ El resultado siempre tiene esta suma SHA-256: `d178526c06d4693912630249de1a3a54f
 ## 5. Preparar la tarjeta
 
 1. Formatea la tarjeta en la cámara y haz al menos una foto. M-Film necesita una para saber el número de la siguiente.
-2. Copia los ocho archivos de `tarjeta/` (o los siete de `card-english/`, si quieres la pantalla en inglés) junto a la carpeta `DCIM`, no dentro.
+2. Copia los ocho archivos de `card-spanish/` (o los siete de `card-english/`, si quieres la pantalla en inglés) junto a la carpeta `DCIM`, no dentro.
 
 Si formateas la tarjeta más adelante, repite este paso. El firmware no hay que volver a instalarlo.
 
@@ -50,4 +50,4 @@ Formatea la tarjeta, copia solo `D610_0104.bin` y repite el paso 2. Debería fun
 
 ## Actualizar M-Film o cambiar de idioma
 
-Copia los archivos de `tarjeta/` o de `card-english/` encima de los anteriores.
+Copia los archivos de `card-spanish/` o de `card-english/` encima de los anteriores.

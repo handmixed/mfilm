@@ -22,7 +22,7 @@ An adaptation of [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulati
 
 - [`instalador/`](instalador): creates the modified firmware on your computer. It contains no Nikon firmware.
 - [`card-english/`](card-english): the seven files that go on the memory card, with the camera screens in English.
-- [`tarjeta/`](tarjeta): the same with the screens in Spanish.
+- [`card-spanish/`](card-spanish): the eight files for the screens in Spanish.
 - [`codigo/`](codigo): the source code.
 
 ## Status

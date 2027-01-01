@@ -50,4 +50,4 @@ Format the card, copy only `D610_0104.bin` and repeat step 2. It should work, bu
 
 ## Updating M-Film or changing the language
 
-Copy the files in `card-english/` or `tarjeta/` (Spanish) over the old ones.
+Copy the files in `card-english/` or `card-spanish/` over the old ones.

@@ -27,7 +27,7 @@ You need binutils 2.42, GCC 13.5 and newlib 4.4.0 for `fr30-elf`.
 
 - **Apply `gcc-fr30-addsi.patch` first.** Without it the compiler can add a constant wrongly, and the program writes to the wrong address.
 - Configure GCC with `--target=fr30-elf --enable-languages=c --with-newlib --without-headers --enable-obsolete --disable-shared --disable-threads --disable-libssp`, and newlib with `--disable-libgloss --disable-newlib-supplied-syscalls`.
-- Then `codigo/d610/build.sh en` creates `MFILM.BIN`, `MFUI2.BIN` and `MFUI3.BIN` in `codigo/d610/out-en/`, and `codigo/d610/build.sh` the Spanish ones in `codigo/d610/out/`. With those versions they come out identical to the ones in `card-english/` and `tarjeta/`. The D610's own texts are in `port_d610.c` and `sidecar.h`, in both languages.
+- Then `codigo/d610/build.sh en` creates `MFILM.BIN`, `MFUI2.BIN` and `MFUI3.BIN` in `codigo/d610/out-en/`, and `codigo/d610/build.sh` the Spanish ones in `codigo/d610/out/`. With those versions they come out identical to the ones in `card-english/` and `card-spanish/`. The D610's own texts are in `port_d610.c` and `sidecar.h`, in both languages.
 
 The other card files (Python 3 with NumPy, and a C compiler for the computer):
 
