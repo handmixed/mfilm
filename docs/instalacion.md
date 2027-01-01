@@ -1,6 +1,6 @@
 # M-Film para la Nikon D610: instalación
 
-*Fecha: 29 de diciembre de 2026 · Autor: handmixed*
+*Fecha: 1 de enero de 2027 · Autor: handmixed*
 
 Lee primero [Riesgos y estado](riesgos-y-estado.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
 
@@ -38,7 +38,7 @@ El resultado siempre tiene esta suma SHA-256: `d178526c06d4693912630249de1a3a54f
 ## 5. Preparar la tarjeta
 
 1. Formatea la tarjeta en la cámara y haz al menos una foto. M-Film necesita una para saber el número de la siguiente.
-2. Copia los ocho archivos de `tarjeta/` junto a la carpeta `DCIM`, no dentro.
+2. Copia los ocho archivos de `tarjeta/` (o los siete de `card-english/`, si quieres la pantalla en inglés) junto a la carpeta `DCIM`, no dentro.
 
 Si formateas la tarjeta más adelante, repite este paso. El firmware no hay que volver a instalarlo.
 
@@ -48,6 +48,6 @@ Sigue en [Uso](uso.md).
 
 Formatea la tarjeta, copia solo `D610_0104.bin` y repite el paso 2. Debería funcionar, pero **todavía no se ha probado** en una cámara con el firmware modificado.
 
-## Actualizar M-Film
+## Actualizar M-Film o cambiar de idioma
 
-Copia los archivos nuevos de `tarjeta/` encima de los anteriores.
+Copia los archivos de `tarjeta/` o de `card-english/` encima de los anteriores.

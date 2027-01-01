@@ -124,24 +124,24 @@ static void sidecars(void)
     uint8_t *px = fos_port_alloc(FOS_W * FOS_H); sc_p = fos_port_alloc(SC_MAX * (int) sizeof(*sc_p));
     if (!px || !sc_p) { fos_port_log("sin memoria para XMP"); goto out; }
     fos_canvas_init(&sc_c, px, FOS_W, FOS_W, FOS_H);
-    sc_say("Buscando fotos", "", "", 1);
+    sc_say(L("Buscando fotos", "Looking for photos"), "", "", 1);
     int n = sc_find(); log_out();
     if (n <= 0) goto out;
-    snprintf(m, sizeof(m), n == 1 ? "1 foto sin XMP" : "%d fotos sin XMP", n); snprintf(a, sizeof(a), "Carrete: %s", fos_films[film].name);
-    sc_say(m, a, "OK: crear los XMP      MENU: ahora no", 1);
+    snprintf(m, sizeof(m), n == 1 ? L("1 foto sin XMP", "1 photo without XMP") : L("%d fotos sin XMP", "%d photos without XMP"), n); snprintf(a, sizeof(a), L("Carrete: %s", "Film: %s"), fos_films[film].name);
+    sc_say(m, a, L("OK: crear los XMP      MENU: ahora no", "OK: create the XMPs      MENU: not now"), 1);
     if (!sc_answer(30000)) { fos_port_log("XMP: ahora no"); goto out; }
     int done = 0, cut = 0; unsigned t = fw_ms(), drawn = 0;
     for (; done < n && !stop; done++)
     {
-        if (!done || fw_ms() - drawn > 1500) { snprintf(m, sizeof(m), "%d de %d", done + 1, n); sc_say(m, a, "MENU: parar", 1); drawn = fw_ms(); }
+        if (!done || fw_ms() - drawn > 1500) { snprintf(m, sizeof(m), L("%d de %d", "%d of %d"), done + 1, n); sc_say(m, a, L("MENU: parar", "MENU: stop"), 1); drawn = fw_ms(); }
         for (int k; (k = fos_port_key()) != FK_NONE; ) if (k == FK_MENU) cut = 1;
         if (cut) break;
         if (!sc_copy(xmp, size, &sc_p[done])) { snprintf(m, sizeof(m), "no se pudo escribir %s\\%s.XMP", sc_p[done].dir, sc_p[done].name); fos_port_log(m); cut = 2; break; }
         last_key = fw_ms(); rest(1);
     }
     snprintf(m, sizeof(m), "XMP creados: %d de %d, %u ms%s", done, n, fw_ms() - t, cut == 1 ? ", parado" : cut ? ", FALLO" : ""); fos_port_log(m); log_out();
-    snprintf(m, sizeof(m), "%d XMP creados", done);
-    sc_say(m, cut == 2 ? "No se pudo escribir: puede que la tarjeta esté llena" : a, "OK: seguir", 1); sc_answer(cut == 2 ? 10000 : 4000);
+    snprintf(m, sizeof(m), L("%d XMP creados", "%d XMPs created"), done);
+    sc_say(m, cut == 2 ? L("No se pudo escribir: puede que la tarjeta esté llena", "Could not write: the card may be full") : a, L("OK: seguir", "OK: continue"), 1); sc_answer(cut == 2 ? 10000 : 4000);
 out:
     fos_port_free(sc_p); fos_port_free(px); fos_port_free(xmp); last_key = fw_ms();
 }
@@ -157,26 +157,26 @@ static void ahead(void)
     uint8_t *px = fos_port_alloc(FOS_W * FOS_H); sc_p = fos_port_alloc(SC_MAX * (int) sizeof(*sc_p));
     if (!px || !sc_p) { fos_port_log("sin memoria para preparar"); goto out; }
     fos_canvas_init(&sc_c, px, FOS_W, FOS_W, FOS_H);
-    snprintf(a, sizeof(a), "Carrete: %s", fos_films[film].name);
-    sc_say("Preparando el carrete", a, "", 1);
+    snprintf(a, sizeof(a), L("Carrete: %s", "Film: %s"), fos_films[film].name);
+    sc_say(L("Preparando el carrete", "Preparing the film"), a, "", 1);
     if (sc_find() < 0 || sc_key < 0)
     {
         fos_port_log("sin fotos en la tarjeta: no se sabe el numero siguiente"); log_out();
-        sc_say("Falta una foto", "La tarjeta no tiene ninguna foto", "Haz una y vuelve a Guardar ajustes", 1); sc_answer(8000); goto out;
+        sc_say(L("Falta una foto", "A photo is needed"), L("La tarjeta no tiene ninguna foto", "The card has no photos"), L("Haz una y vuelve a Guardar ajustes", "Take one and choose Save settings again"), 1); sc_answer(8000); goto out;
     }
     int from = sc_key % 10000 + 1, n = 10000 - from, done = 0, bad = 0; if (n > SC_AHEAD) n = SC_AHEAD;
     snprintf(m, sizeof(m), "ultima foto %s\\%s, preparar %d desde %04d", sc_last.dir, sc_last.name, n, from); fos_port_log(m); log_out();
     unsigned t = fw_ms(), drawn = 0; struct sc_photo q = sc_last;
     for (; done < n && !stop; done++)
     {
-        if (!done || fw_ms() - drawn > 1500) { snprintf(m, sizeof(m), "%d de %d", done + 1, n); sc_say(m, a, "Espera, no apagues", 1); drawn = fw_ms(); }
+        if (!done || fw_ms() - drawn > 1500) { snprintf(m, sizeof(m), L("%d de %d", "%d of %d"), done + 1, n); sc_say(m, a, L("Espera, no apagues", "Wait, do not turn off"), 1); drawn = fw_ms(); }
         snprintf(m, sizeof(m), "%04d", from + done); memcpy(q.name + 4, m, 4);
         if (!sc_copy(xmp, size, &q)) { snprintf(m, sizeof(m), "no se pudo escribir %s\\%s.XMP", q.dir, q.name); fos_port_log(m); bad = 1; break; }
         drop_keys(); last_key = fw_ms(); rest(1);
     }
     snprintf(m, sizeof(m), "preparados: %d de %d, %u ms%s", done, n, fw_ms() - t, bad ? ", FALLO" : ""); fos_port_log(m); log_out();
-    snprintf(m, sizeof(m), "Listo para %d fotos", done);
-    sc_say(m, bad ? "No cabe todo en la tarjeta" : a, "Apaga y enciende antes de disparar", 1); sc_answer(8000);
+    snprintf(m, sizeof(m), L("Listo para %d fotos", "Ready for %d photos"), done);
+    sc_say(m, bad ? L("No cabe todo en la tarjeta", "The card has no room for all of it") : a, L("Apaga y enciende antes de disparar", "Turn off and on before shooting"), 1); sc_answer(8000);
 out:
     fos_port_free(sc_p); fos_port_free(px); fos_port_free(xmp); last_key = fw_ms();
 }

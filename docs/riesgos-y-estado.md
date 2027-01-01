@@ -1,6 +1,8 @@
 # M-Film para la Nikon D610: riesgos y estado
 
-*Fecha: 29 de diciembre de 2026 · Autor: handmixed*
+*Fecha: 1 de enero de 2027 · Autor: handmixed*
+
+M-Film está probado y funciona en una Nikon D610 con firmware C 1.04, la cámara en la que se ha desarrollado. No se ha probado en ninguna otra.
 
 ## Antes de instalar nada
 
@@ -25,10 +27,11 @@ Todo se ofrece sin ninguna garantía, como dice la [licencia](../LICENSE). La de
 | Volver al firmware oficial desde el modificado | **No** | Solo las comprobaciones del instalador |
 | Estantería y botones | Sí | Sí |
 | XMP para las fotos ya hechas | Sí | Sí |
-| XMP preparados antes de disparar | Sí, en cuatro fotos | Sí |
+| XMP preparados antes de disparar | Sí | Sí |
 | Abrir el XMP en Camera Raw | Sí, con Portra 400 y Portra 800 | No aplica |
-| Menú de arriba hacia los lados | **No** | Sí |
-| Carretes de 36 fotos | **No** | Sí |
+| Menú de arriba hacia los lados | Sí | Sí |
+| Carretes de 36 fotos | Sí | Sí |
+| Pantalla en inglés | **No** | Sí |
 | Los demás carretes en Camera Raw | **No** | Comprobado el archivo, no el programa |
 
 ## Si algo falla

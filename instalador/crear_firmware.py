@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Crea D610_MF1.bin a partir del firmware oficial C 1.04 de la Nikon D610 (D610_0104.bin).
 
+Creates D610_MF1.bin from Nikon's official D610_0104.bin. Any other file is refused.
+
     python3 crear_firmware.py D610_0104.bin
 
 Este archivo no contiene firmware de Nikon: solo los 253 bytes que cambian, como diferencia con el oficial.
@@ -25,7 +27,7 @@ CAMBIOS = [      # posicion en el archivo, y lo que se combina (XOR) con lo que 
 ]
 
 def crear(d):
-    if hashlib.sha256(d).hexdigest() != OFICIAL: raise ValueError('No es el D610_0104.bin oficial de Nikon (C 1.04), o esta incompleto. No se ha creado nada.')
+    if hashlib.sha256(d).hexdigest() != OFICIAL: raise ValueError('No es el D610_0104.bin oficial de Nikon (C 1.04), o esta incompleto. No se ha creado nada. / Not Nikon\'s official file: nothing created.')
     r = bytearray(d)
     for en, x in CAMBIOS:
         for i, b in enumerate(bytes.fromhex(x)): r[en + i] ^= b
@@ -38,4 +40,4 @@ if __name__ == '__main__':
     if s.exists(): sys.exit('Ya existe %s: borralo antes.' % s)
     try: r = crear(e.read_bytes())
     except (OSError, ValueError) as x: sys.exit(str(x))
-    s.write_bytes(r); print('Creado y comprobado:', s)
+    s.write_bytes(r); print('Creado y comprobado / Created and checked:', s)

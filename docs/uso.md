@@ -1,6 +1,6 @@
 # M-Film para la Nikon D610: uso
 
-*Fecha: 29 de diciembre de 2026 · Autor: handmixed*
+*Fecha: 1 de enero de 2027 · Autor: handmixed*
 
 ## Cargar un carrete
 

@@ -24,6 +24,13 @@ extern char mod_end[], work_end[];
 #define ROWS        427
 #define IDLE_MS     (5 * 60 * 1000)
 
+/* what the screen says: Spanish, or English with -DMF_ENGLISH (build.sh en). The log stays in Spanish */
+#ifdef MF_ENGLISH
+#define L(es, en) en
+#else
+#define L(es, en) es
+#endif
+
 static int drive, stop; static unsigned t0, last_key;
 
 /* a first-fit heap after the module */
@@ -168,7 +175,7 @@ int fos_port_get(int s)
     switch (s)          /* what this camera's M-Film cannot set yet: not shown */
     {
         case FS_SCR_FLIP: case FS_EXPSIM: case FS_CANON_OFF: case FS_ISO_LOCK: case FS_FLASH: return -1;
-        case FS_CAM_LANG: return FOS_LANG_ES;
+        case FS_CAM_LANG: return L(FOS_LANG_ES, FOS_LANG_EN);
         case FS_CAF: case FS_FADE: return 0;
     }
     return s >= 0 && s < FS_COUNT ? kept.set[s] : 0;
@@ -376,7 +383,7 @@ static void packet(const char *what)
 }
 static int learn(void)
 {
-    static const char *const names[6] = { "ARRIBA", "ABAJO", "IZQUIERDA", "DERECHA", "OK", "MENU" };
+    static const char *const names[6] = { L("ARRIBA", "UP"), L("ABAJO", "DOWN"), L("IZQUIERDA", "LEFT"), L("DERECHA", "RIGHT"), "OK", "MENU" };
     struct fos_canvas c; uint8_t *px = fos_port_alloc(FOS_W * FOS_H); int n = 0;
     if (!px) return 0;
     fos_canvas_init(&c, px, FOS_W, FOS_W, FOS_H);
@@ -386,8 +393,8 @@ static int learn(void)
         char m[40]; int again = 0;
         fos_fill(&c, 0, 0, FOS_W, FOS_H, C_BG);
         fos_text_c(&c, &fos_font_sm, 360, 130, "M-FILM  -  NIKON D610", C_ACCENT, OPAQUE, 40);
-        snprintf(m, sizeof(m), "Pulsa %s", names[i]); fos_text_c(&c, &fos_font_xl, 360, 250, m, C_TEXT, OPAQUE, 0);
-        snprintf(m, sizeof(m), "%d de 6", i + 1); fos_text_c(&c, &fos_font_sm, 360, 300, m, C_TEXT2, OPAQUE, 0);
+        snprintf(m, sizeof(m), L("Pulsa %s", "Press %s"), names[i]); fos_text_c(&c, &fos_font_xl, 360, 250, m, C_TEXT, OPAQUE, 0);
+        snprintf(m, sizeof(m), L("%d de 6", "%d of 6"), i + 1); fos_text_c(&c, &fos_font_sm, 360, 300, m, C_TEXT2, OPAQUE, 0);
         fos_port_present(px, FOS_W, 0, FOS_H);
         unsigned t = fw_ms();
         while (fw_ms() - t < 20000 && !stop)
@@ -399,7 +406,7 @@ static int learn(void)
             int dup = 0; for (int j = 0; j < i; j++) dup |= kept.key[j] == d;
             if (dup)
             {
-                if (!again++) { fos_text_c(&c, &fos_font_sm, 360, 350, "Ese ya lo tengo", C_ACCENT, OPAQUE, 0); fos_port_present(px, FOS_W, 300, 380); }
+                if (!again++) { fos_text_c(&c, &fos_font_sm, 360, 350, L("Ese ya lo tengo", "I already have that one"), C_ACCENT, OPAQUE, 0); fos_port_present(px, FOS_W, 300, 380); }
                 continue;
             }
             kept.key[i] = d; n++;
