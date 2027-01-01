@@ -27,14 +27,14 @@ You need binutils 2.42, GCC 13.5 and newlib 4.4.0 for `fr30-elf`.
 
 - **Apply `gcc-fr30-addsi.patch` first.** Without it the compiler can add a constant wrongly, and the program writes to the wrong address.
 - Configure GCC with `--target=fr30-elf --enable-languages=c --with-newlib --without-headers --enable-obsolete --disable-shared --disable-threads --disable-libssp`, and newlib with `--disable-libgloss --disable-newlib-supplied-syscalls`.
-- Then `code/d610/build.sh en` creates `MFILM.BIN`, `MFUI2.BIN` and `MFUI3.BIN` in `code/d610/out-en/`, and `code/d610/build.sh` the Spanish ones in `code/d610/out/`. With those versions they come out identical to the ones in `card-english/` and `card-spanish/`. The D610's own texts are in `port_d610.c` and `sidecar.h`, in both languages.
+- Then `code/d610/build.sh en` creates `MFILM.BIN`, `MFUI2.BIN` and `MFUI3.BIN` in `code/d610/out-en/`, and `code/d610/build.sh` the Spanish ones in `code/d610/out/`. With those versions they come out identical to the ones in `card-english/` and `card-spanish/`. The D610's own texts are in `port_d610.c` and `sidecar.h`, in both languages. The short notes the program writes to its log on the card are still in Spanish: they are part of the card files tested on the camera, and translating them would change those files.
 
 The other card files (Python 3 with NumPy, and a C compiler for the computer):
 
 ```
 cd code/ml-dev && python3 films/getluts.py          # downloads the colour tables
 cd filmos/sim && make out/FOSFONT.BIN out/tables/TABLES.txt
-cd ../../../d610 && mkdir -p out/xmp && python3 getcurve.py
+cd ../../d610 && mkdir -p out/xmp && python3 getcurve.py
 python3 genxmp.py ../ml-dev/filmos out/xmp && python3 mkpack.py ../ml-dev/filmos out/xmp out/MFXMP.BIN
 S=../ml-dev/filmos; python3 be.py $S/sim/out/FOSFONT.BIN $S/sim/out/FOSFILMS.BIN $S/lang/pack/ES.BIN out 6
 ```

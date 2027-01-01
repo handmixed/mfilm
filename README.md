@@ -1,6 +1,6 @@
 # M-Film for the Nikon D610
 
-**English** · [Español](docs/spanish/README.md)
+[Instalar en español](docs/spanish/installation.md)
 
 **Tested and working on a real Nikon D610 with firmware C 1.04, in English and in Spanish.**
 
@@ -8,15 +8,17 @@ An adaptation of [M-Film](https://github.com/HNGSeries/mfilm-canon-film-simulati
 
 ![The film shelf on the D610's screen](docs/images/shelf-english.png)
 
-> **Risk:** you have to install a modified firmware. It can leave the camera unusable, and there is no known safe way to recover it. It works on the D610 it was developed on, and has not been tried on others yet. Read [Risks and status](docs/english/risks-and-status.md) before you start.
+> **Risk:** you have to install a modified firmware. It can leave the camera unusable, and there is no known safe way to recover it. It works on the D610 it was developed on, and has not been tried on others yet. Read [Risks and status](docs/risks-and-status.md) before you start.
 
 ## Documentation
 
-- [Risks and status](docs/english/risks-and-status.md): what can go wrong, what has been tested on a camera and what has not.
-- [Installation](docs/english/installation.md): create the firmware from Nikon's official one, install it and prepare the card.
-- [Use](docs/english/use.md): choose films, shoot, and open the photos in Camera Raw.
-- [Development](docs/english/development.md): how it works inside and how to build it.
-- [Licences and credits](docs/english/licences.md): who made each part and how it may be used.
+- [Risks and status](docs/risks-and-status.md): what can go wrong, what has been tested on a camera and what has not.
+- [Installation](docs/installation.md): create the firmware from Nikon's official one, install it and prepare the card.
+- [Use](docs/use.md): choose films, shoot, and open the photos in Camera Raw.
+- [Development](docs/development.md): how it works inside and how to build it.
+- [Licences and credits](docs/licences.md): who made each part and how it may be used.
+
+In Spanish there is what you need to install and use it: [instalación](docs/spanish/installation.md), [uso](docs/spanish/use.md) and [riesgos y estado](docs/spanish/risks-and-status.md).
 
 ## Folders
 

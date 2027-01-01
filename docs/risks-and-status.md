@@ -13,7 +13,7 @@ M-Film is tested and works on one real Nikon D610 with firmware C 1.04, the came
 - With the modified firmware, the camera runs whatever `MFILM.BIN` is on the card each time you choose *Save settings*. Only use files you trust.
 - Copy all the photos off the card first.
 
-Everything is offered without any warranty, as the [licence](../../LICENSE) says. The decision and the risk belong to whoever installs it.
+Everything is offered without any warranty, as the [licence](../LICENSE) says. The decision and the risk belong to whoever installs it.
 
 ## What changes in the firmware
 

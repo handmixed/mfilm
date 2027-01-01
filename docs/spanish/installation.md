@@ -2,7 +2,13 @@
 
 *Fecha: 1 de enero de 2027 · Autor: handmixed*
 
+M-Film te deja elegir un carrete en la pantalla de la cámara y guarda junto a cada NEF un archivo XMP, para que Camera Raw lo abra ya con el color de esa película.
+
+![La estantería de carretes en la pantalla de la D610](../images/shelf-spanish.png)
+
 Estos pasos están probados en una Nikon D610 real. Lee primero [Riesgos y estado](risks-and-status.md). Necesitas una D610 con el firmware **C 1.04** (Configuración > Versión del firmware), una batería cargada al máximo y una tarjeta SD de la que ya tengas copia.
+
+El resto del proyecto está [en inglés](../../README.md).
 
 Descarga este proyecto con el botón **Code > Download ZIP** y descomprímelo.
 
